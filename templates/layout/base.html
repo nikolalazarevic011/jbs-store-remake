@@ -51,7 +51,7 @@
         {{~inject 'carouselContentAnnounceMessage' (lang 'carousel.content_announce_message')}}
         {{~inject 'giftWrappingRemoveMessage' (lang 'cart.gift_wrapping.remove_confirm')}}
 
-        {{#unless (if theme_settings.epic-enable-lock-screen '===' false)}}
+        {{#if theme_settings.epic-enable-lock-screen}}
         <style id="store-lock-guard">
             html:not(.store-unlocked) body {
                 visibility: hidden !important;
@@ -78,12 +78,12 @@
                 } catch(e) {}
             })();
         </script>
-        {{/unless}}
+        {{/if}}
     </head>
     <body class="page-type_{{page_type}}{{#if theme_settings.epic-toggle-search}} has--epic-search{{/if}}{{#if theme_settings.epic-toggle-sticky-header}} has--header-sticky{{/if}}{{#if theme_settings.epic-sitewide-message}} has--epic-sitewide{{/if}}">
-        {{#unless (if theme_settings.epic-enable-lock-screen '===' false)}}
+        {{#if theme_settings.epic-enable-lock-screen}}
             {{> components/common/store-lock }}
-        {{/unless}}
+        {{/if}}
         <svg data-src="{{cdn 'img/icon-sprite.svg'}}" class="icons-svg-sprite"></svg>
 
         {{> components/common/header }}

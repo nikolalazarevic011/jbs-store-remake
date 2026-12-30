@@ -1,4 +1,4 @@
-{{#unless (if theme_settings.epic-enable-lock-screen '===' false)}}
+{{#if theme_settings.epic-enable-lock-screen}}
 <div id="store-lock-screen" class="store-lock" role="dialog" aria-modal="true" aria-labelledby="store-lock-heading">
     <div class="store-lock__backdrop"></div>
     <div class="store-lock__card">
@@ -375,4 +375,4 @@ body.is-unlocked #store-lock-screen {
     }
 })();
 </script>
-{{/unless}}
+{{/if}}

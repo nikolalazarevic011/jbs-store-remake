@@ -41,6 +41,14 @@ export default class ContactUs extends PageManager {
             contactUsValidator.performCheck();
 
             if (contactUsValidator.areAll('valid')) {
+                const topic = ($('#contact_topic').val() || '').trim();
+                const $question = $contactForm.find('textarea[name="contact_question"]');
+                const currentText = $question.val() || '';
+
+                if (topic && !currentText.startsWith('[Topic:')) {
+                    $question.val(`[Topic: ${topic}]\n\n${currentText}`);
+                }
+
                 return;
             }
 

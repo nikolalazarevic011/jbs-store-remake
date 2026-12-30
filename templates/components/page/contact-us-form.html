@@ -1,4 +1,4 @@
-<form data-contact-form class="form" action="{{urls.contact_us_submit}}" method="post">
+<form data-contact-form class="form contact-form" action="{{urls.contact_us_submit}}" method="post">
     {{inject 'contactEmail' (lang 'forms.validate.contact.email_address')}}
     {{inject 'contactQuestion' (lang 'forms.validate.contact.question')}}
     {{#if forms.contact.error}}
@@ -47,6 +47,17 @@
                 <input class="form-input" type="text" id="contact_rma" name="contact_rma">
             </div>
         {{/if}}
+    </div>
+
+    <div class="form-field">
+        <label class="form-label" for="contact_topic">Topic</label>
+        <select class="form-select" id="contact_topic">
+            <option value="">Select a topic (optional)</option>
+            <option value="Order / Shipping Question">Order / Shipping Question</option>
+            <option value="Product Question">Product Question</option>
+            <option value="Website Issue">Website Issue</option>
+            <option value="General Question">General Question</option>
+        </select>
     </div>
 
     <div class="form-field">

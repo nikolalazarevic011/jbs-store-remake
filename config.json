@@ -1,6 +1,6 @@
 {
   "name": "Epic Superstore",
-  "version": "1.0.28",
+  "version": "1.0.29",
   "template_engine": "handlebars_v4",
   "meta": {
     "price": 19500,
@@ -467,7 +467,7 @@
     "epic-home-merch-enable": true,
     "epic-home-testimonials-enable": true,
     "epic-home-newsletter-enable": false,
-    "epic-enable-lock-screen": true,
+    "epic-enable-lock-screen": false,
     "epic-lock-screen-hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
     "epic-lock-screen-eyebrow": "PRIVATE PREVIEW",
     "epic-lock-screen-heading": "Store Under Construction",
@@ -510,7 +510,7 @@
         ]
       },
       "settings": {
-        "epic-enable-lock-screen": true,
+        "epic-enable-lock-screen": false,
         "epic-lock-screen-hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
         "epic-lock-screen-eyebrow": "PRIVATE PREVIEW",
         "epic-lock-screen-heading": "Store Under Construction",
@@ -961,7 +961,7 @@
         "epic-home-merch-enable": true,
         "epic-home-testimonials-enable": true,
         "epic-home-newsletter-enable": false,
-        "epic-enable-lock-screen": true,
+        "epic-enable-lock-screen": false,
         "epic-lock-screen-hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
         "epic-lock-screen-eyebrow": "PRIVATE PREVIEW",
         "epic-lock-screen-heading": "Store Under Construction",
@@ -1053,7 +1053,7 @@
         "epic-home-merch-enable": true,
         "epic-home-testimonials-enable": true,
         "epic-home-newsletter-enable": true,
-        "epic-enable-lock-screen": true,
+        "epic-enable-lock-screen": false,
         "epic-lock-screen-hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
         "epic-lock-screen-eyebrow": "PRIVATE PREVIEW",
         "epic-lock-screen-heading": "Store Under Construction",

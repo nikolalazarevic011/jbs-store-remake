@@ -810,9 +810,19 @@ html, body {
             }
         }
 
+        // Info alerts sit on a dark grey background, so keep their text and icon white
+        .alertBox--info,
+        .alertBox--info * {
+            color: #ffffff !important;
+        }
+
+        .alertBox--info .icon svg {
+            fill: #ffffff !important;
+        }
+
         .pagination-item--current {
             .pagination-link {
-                color: #333333 !important;
+                color: #ffffff !important;
                 font-weight: bold;
                 text-decoration: none;
             }
@@ -894,7 +904,9 @@ body.page-type_getnewpassword {
 }
 
 // Apply to wishlists page
-body.page-type_wishlists {
+body.page-type_wishlists,
+body.page-type_add-wishlist,
+body.page-type_wishlist {
     @include dark-bg-page-content;
 
     .body {
@@ -931,6 +943,8 @@ body[class*="page-type_account"],
 body.page-type_editaccount,
 body.page-type_createaccount,
 body.page-type_wishlists,
+body.page-type_add-wishlist,
+body.page-type_wishlist,
 body.page-type_login,
 body.page-type_forgotpassword,
 body.page-type_getnewpassword {
@@ -1400,7 +1414,9 @@ $account-readable-lineHeight: 1.65;
 
 body[class*="page-type_account"],
 body.page-type_editaccount,
-body.page-type_wishlists {
+body.page-type_wishlists,
+body.page-type_add-wishlist,
+body.page-type_wishlist {
     @include account-readable-type;
 }
 

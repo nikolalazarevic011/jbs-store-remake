@@ -1,40 +1,102 @@
 {{#partial "page"}}
-<div class="page">
-    <aside class="page-sidebar">
-        {{> components/epic/sidebar}}
-    </aside>
-
-    <main class="page-content">
-        {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
-
-        {{#unless theme_settings.hide_contact_us_page_heading }}
-            <h1 class="page-heading">{{page.title}}</h1>
-        {{/unless}}
-
-        {{#if page.sub_pages}}
-            <nav class="navBar navBar--sub">
-                <ul class="navBar-section account-navigation">
-                    {{#each page.sub_pages}}
-                        <li class="navBar-item"><a class="navBar-action" href="{{url}}">{{title}}</a></li>
-                    {{/each}}
-                </ul>
-            </nav>
-        {{/if}}
-
-        <div id="contact-us-page">
-            {{#if forms.contact.success}}
-                <div id="contact-us-success">{{{lang 'forms.contact_us.successful' shopPath=urls.home}}}</div>
+<div class="contact-page">
+    <section class="contact-hero">
+        <div class="contact-shell">
+            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+            <p class="contact-eyebrow">Customer Support</p>
+            {{#unless theme_settings.hide_contact_us_page_heading}}
+                <h1 class="contact-hero__title">{{page.title}}</h1>
             {{else}}
-                {{{page.content}}}
-                {{> components/page/contact-us-form}}
-            {{/if}}
+                <h1 class="contact-hero__title">Contact Us</h1>
+            {{/unless}}
+            <p class="contact-hero__subtitle">
+                Questions about an order, a curriculum resource, or our online store? Send us a message below or reach our customer service team directly.
+            </p>
         </div>
-    </main>
+    </section>
 
-    <div class="sidebar-region">
-        {{{region name="epic_sidebar"}}}
-        {{{region name="epic_sidebar--global"}}}
-    </div>
+    <section class="contact-body">
+        <div class="contact-shell">
+            <div class="contact-grid">
+                <main class="contact-form-card" id="contact-us-page">
+                    {{#if forms.contact.success}}
+                        <div class="contact-success" id="contact-us-success">
+                            <p class="contact-eyebrow">Message Received</p>
+                            <h2>Thank you for contacting us</h2>
+                            <p>{{{lang 'forms.contact_us.successful' shopPath=urls.home}}}</p>
+                            <a class="contact-btn" href="/">Continue Shopping</a>
+                        </div>
+                    {{else}}
+                        <div class="contact-form-card__head">
+                            <p class="contact-eyebrow">Send a Message</p>
+                            <h2>We’re here to help</h2>
+                            <p>Please fill out the form below and our store team will follow up as soon as possible.</p>
+                        </div>
+                        {{#if page.content}}
+                            <div class="contact-form-card__intro">
+                                {{{page.content}}}
+                            </div>
+                        {{/if}}
+                        {{> components/page/contact-us-form}}
+                    {{/if}}
+                </main>
+
+                <aside class="contact-info-stack" aria-label="Store contact information">
+                    <div class="contact-card contact-card--navy">
+                        <p class="contact-eyebrow">Joseph Business School Store</p>
+                        <h2 class="contact-card__title">Store &amp; Customer Service</h2>
+
+                        <dl class="contact-details">
+                            <div class="contact-details__item">
+                                <dt>Questions or Suggestions</dt>
+                                <dd>
+                                    <a href="mailto:customerservice@bwm.org">customerservice@bwm.org</a>
+                                </dd>
+                            </div>
+                            <div class="contact-details__item">
+                                <dt>To Place an Order</dt>
+                                <dd>
+                                    <a href="tel:+18007119327">(800) 711-9327</a>
+                                </dd>
+                            </div>
+                            <div class="contact-details__item">
+                                <dt>General Information</dt>
+                                <dd>
+                                    <a href="tel:+17086975100">(708) 697-5100</a>
+                                </dd>
+                            </div>
+                            <div class="contact-details__item">
+                                <dt>Mailing Address</dt>
+                                <dd>
+                                    Joseph Business School<br>
+                                    7600 W. Roosevelt Rd.<br>
+                                    Forest Park, IL 60130
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="contact-card contact-card--paper">
+                        <div class="contact-card__block">
+                            <h3>Report Social or Fraud Abuse</h3>
+                            <p>To report social abuse (Facebook, YouTube, PayPal, etc.), please submit an official abuse report.</p>
+                            <a class="contact-link" href="https://www.billwinston.org/contact_us_abuse/" target="_blank" rel="noopener noreferrer">
+                                Report Social Abuse &rarr;
+                            </a>
+                        </div>
+
+                        <div class="contact-card__block">
+                            <h3>School, Admissions &amp; Programs</h3>
+                            <p>For Joseph Business School admissions, class schedules, or campus information:</p>
+                            <a class="contact-link" href="https://www.jbs.edu/contact/" target="_blank" rel="noopener noreferrer">
+                                Visit JBS.edu/contact &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
 </div>
 {{/partial}}
 {{> layout/base}}

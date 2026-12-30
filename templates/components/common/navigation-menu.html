@@ -19,14 +19,18 @@
         {{/unless}}
         {{#unless theme_settings.hide_content_navigation}}
             {{#each pages}}
-                 <li class="navPages-item navPages-item-page navPages-item-{{dashcase name}}">
-                    {{#if ../theme_settings.navigation_design '===' 'simple'}}
-                        {{> components/common/navigation-list}}
-                    {{/if}}
-                    {{#if ../theme_settings.navigation_design '===' 'alternate'}}
-                        {{> components/common/navigation-list-alternate}}
-                    {{/if}}
-                 </li>
+                {{#unless (if name '===' 'Privacy Policy')}}
+                    {{#unless (if name '===' 'Contact Us')}}
+                         <li class="navPages-item navPages-item-page navPages-item-{{dashcase name}}">
+                            {{#if ../theme_settings.navigation_design '===' 'simple'}}
+                                {{> components/common/navigation-list}}
+                            {{/if}}
+                            {{#if ../theme_settings.navigation_design '===' 'alternate'}}
+                                {{> components/common/navigation-list-alternate}}
+                            {{/if}}
+                         </li>
+                    {{/unless}}
+                {{/unless}}
              {{/each}}
         {{/unless}}
     </ul>
